@@ -1,0 +1,18 @@
+[project]
+name = "comfyui-refcast"
+description = "Clean-room portable AI actor containers (.refactor.safetensors) and Dual-Circuit Smart Cache for MiniMax H3 (GPU-validated) plus an experimental CPU-contract-tested LTX-2.5 bridge."
+version = "1.0.0"
+license = { text = "MIT" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ViperAIVaunt/ComfyUI-RefCast"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.comfy]
+PublisherId = "viperaivaunt"
+DisplayName = "ComfyUI RefCast"
+Icon = ""
+requires-comfyui = ">=0.45.0"
