@@ -1,1 +1,1 @@
-# seed for directory creation
+"""Clean-room core subsystems for ComfyUI-RefCast."""
