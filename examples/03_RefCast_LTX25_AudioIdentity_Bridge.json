@@ -1,0 +1,286 @@
+{
+  "last_node_id": 5,
+  "last_link_id": 3,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        60,
+        -80
+      ],
+      "size": [
+        460,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "EXPERIMENTAL — CPU-CONTRACT-TESTED ONLY (NOT GPU-VALIDATED).\n\nLTX-2.5 weights are not validated in Phase 1. LTX enforces temporal LTXVAddGuide keyframes and single-speaker LTXVReferenceAudio boundaries; it does NOT perform MiniMax H3 semantic Mix-and-Match conditioning."
+      ],
+      "widgets_values_named": {
+        "text": "EXPERIMENTAL — CPU-CONTRACT-TESTED ONLY (NOT GPU-VALIDATED)."
+      },
+      "title": "IMPORTANT: Experimental Status"
+    },
+    {
+      "id": 2,
+      "type": "RefCastActorLoader",
+      "pos": [
+        60,
+        120
+      ],
+      "size": [
+        320,
+        220
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "ref_bundle",
+          "type": "REF_BUNDLE",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RefCastActorLoader"
+      },
+      "widgets_values": [
+        "Elena_Vance_H2H.refactor.safetensors",
+        "default",
+        true,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "actor_file": "Elena_Vance_H2H.refactor.safetensors",
+        "wardrobe_preset": "default",
+        "verify_checksums": true,
+        "legacy_pack_path": "",
+        "storage_root": ""
+      }
+    },
+    {
+      "id": 3,
+      "type": "RefCastSceneDirector",
+      "pos": [
+        440,
+        120
+      ],
+      "size": [
+        380,
+        320
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "ref_bundle",
+          "type": "REF_BUNDLE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "refcast_scene",
+          "type": "REFCAST_SCENE",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RefCastSceneDirector"
+      },
+      "widgets_values": [
+        "A cinematic medium shot matching temporal anchors and single-speaker audio identity.",
+        "",
+        false,
+        true,
+        true,
+        "match",
+        "native",
+        "leading_window",
+        2.0,
+        true,
+        false,
+        0,
+        "",
+        true
+      ],
+      "widgets_values_named": {
+        "prompt": "A cinematic medium shot matching temporal anchors and single-speaker audio identity.",
+        "negative_prompt": "",
+        "auto_bind_wardrobe": false,
+        "allow_structured_passthrough": true,
+        "voice_lock": true,
+        "ref_image_size": "match",
+        "anchor_crop_mode": "native",
+        "motion_mode": "leading_window",
+        "max_ref_megapixels": 2.0,
+        "trim_audio_silence": true,
+        "ping_pong_enabled": false,
+        "slot_index": 0,
+        "ref_spoken_transcript": "",
+        "filter_unused_refs": true
+      }
+    },
+    {
+      "id": 4,
+      "type": "RefCastModelBridge",
+      "pos": [
+        880,
+        120
+      ],
+      "size": [
+        360,
+        300
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "refcast_scene",
+          "type": "REFCAST_SCENE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "out_0",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "out_1",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RefCastModelBridge"
+      },
+      "widgets_values": [
+        "ltx25",
+        "video",
+        832,
+        480,
+        121,
+        1,
+        true,
+        16.0,
+        1.0,
+        "",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "adapter": "ltx25",
+        "generation_mode": "video",
+        "width": 832,
+        "height": 480,
+        "length": 121,
+        "batch_size": 1,
+        "use_cache": true,
+        "max_cache_gb": 16.0,
+        "guide_strength": 1.0,
+        "prompt_override": "",
+        "negative_prompt_override": "",
+        "checkpoint_label": "",
+        "storage_root": ""
+      }
+    },
+    {
+      "id": 5,
+      "type": "RefCastFrameStitcher",
+      "pos": [
+        1280,
+        140
+      ],
+      "size": [
+        280,
+        140
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "RefCastFrameStitcher"
+      },
+      "widgets_values": [
+        true,
+        0
+      ],
+      "widgets_values_named": {
+        "crop_ltx_guides": true,
+        "num_guide_keyframes": 0
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "REF_BUNDLE"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "REFCAST_SCENE"
+    ],
+    [
+      3,
+      4,
+      2,
+      5,
+      0,
+      "LATENT"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "refcast_example": "03_ltx25_audio_identity_bridge_EXPERIMENTAL",
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        60,
+        120
+      ]
+    }
+  },
+  "version": 0.4
+}

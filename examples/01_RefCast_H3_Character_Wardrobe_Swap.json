@@ -1,1 +1,1098 @@
-# seed for directory creation
+{
+  "last_node_id": 19,
+  "last_link_id": 24,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        320,
+        90
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "title": "Load H3 UNet"
+    },
+    {
+      "id": 2,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        320,
+        90
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly"
+      },
+      "widgets_values": [
+        "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+        1.0
+      ],
+      "widgets_values_named": {
+        "lora_name": "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+        "strength_model": 1.0
+      },
+      "title": "Load 8-Step Turbo LoRA"
+    },
+    {
+      "id": 3,
+      "type": "MiniMaxH3SigmaShift",
+      "pos": [
+        40,
+        340
+      ],
+      "size": [
+        320,
+        90
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MiniMaxH3SigmaShift"
+      },
+      "widgets_values": [
+        12.0,
+        3.0
+      ],
+      "widgets_values_named": {
+        "shift_video": 12.0,
+        "shift_audio": 3.0
+      }
+    },
+    {
+      "id": 4,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        480
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "type": "minimax",
+        "device": "default"
+      },
+      "title": "Load H3 Qwen3-VL 32B"
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        640
+      ],
+      "size": [
+        320,
+        70
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            8,
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_video_vae_int8_convrot.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_video_vae_int8_convrot.safetensors"
+      },
+      "title": "Load H3 Video VAE"
+    },
+    {
+      "id": 6,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        760
+      ],
+      "size": [
+        320,
+        70
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            9,
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "minimax_h3_audio_vae_fp32.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+      },
+      "title": "Load H3 Audio VAE"
+    },
+    {
+      "id": 7,
+      "type": "RefCastActorLoader",
+      "pos": [
+        420,
+        60
+      ],
+      "size": [
+        340,
+        220
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "ref_bundle",
+          "type": "REF_BUNDLE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RefCastActorLoader"
+      },
+      "widgets_values": [
+        "Elena_Vance_H2H.refactor.safetensors",
+        "crimson_blazer",
+        true,
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "actor_file": "Elena_Vance_H2H.refactor.safetensors",
+        "wardrobe_preset": "crimson_blazer",
+        "verify_checksums": true,
+        "legacy_pack_path": "",
+        "storage_root": ""
+      }
+    },
+    {
+      "id": 8,
+      "type": "RefCastInspector",
+      "pos": [
+        420,
+        340
+      ],
+      "size": [
+        340,
+        180
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "ref_bundle",
+          "type": "REF_BUNDLE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ref_bundle",
+          "type": "REF_BUNDLE",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RefCastInspector"
+      },
+      "widgets_values": [
+        "<Character 1> walks smoothly forward down rain-slicked <Location 1> speaking (S1) \"Instant dark-slate wardrobe switch cleanly matching alley lighting.\"",
+        true,
+        true,
+        false,
+        true
+      ],
+      "widgets_values_named": {
+        "prompt": "<Character 1> walks smoothly forward down rain-slicked <Location 1> speaking (S1) \"Instant dark-slate wardrobe switch cleanly matching alley lighting.\"",
+        "auto_bind_wardrobe": true,
+        "voice_lock": true,
+        "allow_structured_passthrough": false,
+        "filter_unused_refs": true
+      }
+    },
+    {
+      "id": 9,
+      "type": "RefCastSceneDirector",
+      "pos": [
+        820,
+        120
+      ],
+      "size": [
+        360,
+        360
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "ref_bundle",
+          "type": "REF_BUNDLE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "refcast_scene",
+          "type": "REFCAST_SCENE",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RefCastSceneDirector"
+      },
+      "widgets_values": [
+        "<Character 1> walks smoothly forward down rain-slicked <Location 1> speaking (S1) \"Instant dark-slate wardrobe switch cleanly matching alley lighting.\"",
+        "blurry, deformed hands, distorted face",
+        true,
+        false,
+        true,
+        "custom_mp",
+        "native",
+        "leading_window",
+        1.0,
+        true,
+        false,
+        0,
+        "",
+        true
+      ],
+      "widgets_values_named": {
+        "prompt": "<Character 1> walks smoothly forward down rain-slicked <Location 1> speaking (S1) \"Instant dark-slate wardrobe switch cleanly matching alley lighting.\"",
+        "negative_prompt": "blurry, deformed hands, distorted face",
+        "auto_bind_wardrobe": true,
+        "allow_structured_passthrough": false,
+        "voice_lock": true,
+        "ref_image_size": "custom_mp",
+        "anchor_crop_mode": "native",
+        "motion_mode": "leading_window",
+        "max_ref_megapixels": 1.0,
+        "trim_audio_silence": true,
+        "ping_pong_enabled": false,
+        "slot_index": 0,
+        "ref_spoken_transcript": "",
+        "filter_unused_refs": true
+      }
+    },
+    {
+      "id": 10,
+      "type": "RefCastModelBridge",
+      "pos": [
+        1020,
+        520
+      ],
+      "size": [
+        360,
+        340
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 5
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        },
+        {
+          "name": "refcast_scene",
+          "type": "REFCAST_SCENE",
+          "link": 7
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 8
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 9
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            12
+          ]
+        },
+        {
+          "name": "out_1",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": [
+            17
+          ]
+        },
+        {
+          "name": "out_3",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "out_4",
+          "type": "*",
+          "links": []
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            10,
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RefCastModelBridge"
+      },
+      "widgets_values": [
+        "minimax_h3",
+        "video",
+        864,
+        480,
+        124,
+        1,
+        true,
+        16.0,
+        1.0,
+        "",
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "adapter": "minimax_h3",
+        "generation_mode": "video",
+        "width": 864,
+        "height": 480,
+        "length": 124,
+        "batch_size": 1,
+        "use_cache": true,
+        "max_cache_gb": 16.0,
+        "guide_strength": 1.0,
+        "prompt_override": "",
+        "negative_prompt_override": "",
+        "checkpoint_label": "",
+        "storage_root": ""
+      }
+    },
+    {
+      "id": 11,
+      "type": "BasicScheduler",
+      "pos": [
+        1440,
+        60
+      ],
+      "size": [
+        280,
+        110
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        8,
+        1.0
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 8,
+        "denoise": 1.0
+      }
+    },
+    {
+      "id": 12,
+      "type": "KSamplerSelect",
+      "pos": [
+        1440,
+        220
+      ],
+      "size": [
+        280,
+        70
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "res_multistep"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "res_multistep"
+      }
+    },
+    {
+      "id": 13,
+      "type": "RandomNoise",
+      "pos": [
+        1440,
+        340
+      ],
+      "size": [
+        280,
+        90
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        3003,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 3003,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 14,
+      "type": "BasicGuider",
+      "pos": [
+        1440,
+        480
+      ],
+      "size": [
+        280,
+        70
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 11
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 15,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1780,
+        180
+      ],
+      "size": [
+        300,
+        160
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 13
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 14
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 15
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 16
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            18,
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 16,
+      "type": "VAEDecode",
+      "pos": [
+        2140,
+        100
+      ],
+      "size": [
+        220,
+        70
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 18
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 17,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        2140,
+        240
+      ],
+      "size": [
+        220,
+        70
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeAudio"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 18,
+      "type": "CreateVideo",
+      "pos": [
+        2420,
+        120
+      ],
+      "size": [
+        260,
+        140
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "VIDEO",
+          "type": "VIDEO",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CreateVideo"
+      },
+      "widgets_values": [
+        24,
+        "auto",
+        "sRGB",
+        "auto",
+        "none"
+      ],
+      "widgets_values_named": {
+        "fps": 24,
+        "bit_depth": "auto",
+        "color_space": "sRGB"
+      }
+    },
+    {
+      "id": 19,
+      "type": "SaveVideo",
+      "pos": [
+        2740,
+        120
+      ],
+      "size": [
+        340,
+        240
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "video",
+          "type": "VIDEO",
+          "link": 24
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveVideo"
+      },
+      "widgets_values": [
+        "refcast_01_wardrobe_swap",
+        "auto",
+        "auto",
+        "auto"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "refcast_01_wardrobe_swap",
+        "format": "auto",
+        "codec": "auto"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      2,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      3,
+      0,
+      "MODEL"
+    ],
+    [
+      3,
+      7,
+      0,
+      8,
+      0,
+      "REF_BUNDLE"
+    ],
+    [
+      4,
+      8,
+      0,
+      9,
+      0,
+      "REF_BUNDLE"
+    ],
+    [
+      5,
+      3,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      6,
+      4,
+      0,
+      10,
+      1,
+      "CLIP"
+    ],
+    [
+      7,
+      9,
+      0,
+      10,
+      2,
+      "REFCAST_SCENE"
+    ],
+    [
+      8,
+      5,
+      0,
+      10,
+      3,
+      "VAE"
+    ],
+    [
+      9,
+      6,
+      0,
+      10,
+      4,
+      "VAE"
+    ],
+    [
+      10,
+      10,
+      5,
+      11,
+      0,
+      "MODEL"
+    ],
+    [
+      11,
+      10,
+      5,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      12,
+      10,
+      0,
+      14,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      13,
+      13,
+      0,
+      15,
+      0,
+      "NOISE"
+    ],
+    [
+      14,
+      14,
+      0,
+      15,
+      1,
+      "GUIDER"
+    ],
+    [
+      15,
+      12,
+      0,
+      15,
+      2,
+      "SAMPLER"
+    ],
+    [
+      16,
+      11,
+      0,
+      15,
+      3,
+      "SIGMAS"
+    ],
+    [
+      17,
+      10,
+      2,
+      15,
+      4,
+      "LATENT"
+    ],
+    [
+      18,
+      15,
+      0,
+      16,
+      0,
+      "LATENT"
+    ],
+    [
+      19,
+      5,
+      0,
+      16,
+      1,
+      "VAE"
+    ],
+    [
+      20,
+      15,
+      0,
+      17,
+      0,
+      "LATENT"
+    ],
+    [
+      21,
+      6,
+      0,
+      17,
+      1,
+      "VAE"
+    ],
+    [
+      22,
+      16,
+      0,
+      18,
+      0,
+      "IMAGE"
+    ],
+    [
+      23,
+      17,
+      0,
+      18,
+      1,
+      "AUDIO"
+    ],
+    [
+      24,
+      18,
+      0,
+      19,
+      0,
+      "VIDEO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "refcast_example": "01_character_wardrobe_swap",
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        60,
+        120
+      ]
+    }
+  },
+  "version": 0.4
+}
