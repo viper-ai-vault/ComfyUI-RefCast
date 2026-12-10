@@ -6,7 +6,8 @@ license = { text = "MIT" }
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/ViperAIVaunt/ComfyUI-RefCast"
+Repository = "https://github.com/viper-ai-vault/ComfyUI-RefCast"
+Demo = "https://youtu.be/nkJWIeCpG4Q"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
